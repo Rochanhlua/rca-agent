@@ -34,8 +34,12 @@ case "$os" in
     ;;
 esac
 
-base="https://github.com/$REPO/releases/latest/download"
-asset="$BIN-$target"
+tag="$(curl -fsSL -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest" | sed 's|.*/||')"
+[ -n "$tag" ] || { echo "Could not determine the latest release" >&2; exit 1; }
+
+base="https://github.com/$REPO/releases/download/$tag"
+name="$BIN-$tag-$target"
+asset="$name.tar.gz"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
@@ -53,9 +57,12 @@ else
 fi
 [ "$expected" = "$actual" ] || { echo "Checksum mismatch" >&2; exit 1; }
 
+tar xzf "$tmp/$asset" -C "$tmp"
+[ -f "$tmp/$name/$BIN" ] || { echo "Binary not found in archive" >&2; exit 1; }
+
 mkdir -p "$dest"
-install -m 755 "$tmp/$asset" "$dest/$BIN"
-echo "Installed $BIN to $dest/$BIN"
+install -m 755 "$tmp/$name/$BIN" "$dest/$BIN"
+echo "Installed $BIN $tag to $dest/$BIN"
 
 case ":$PATH:" in
   *":$dest:"*) ;;

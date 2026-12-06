@@ -53,6 +53,27 @@ never contacts a license server.
 - The agent never edits `main` or `master` directly; `fix` works on a new
   branch and opens a pull request.
 
+## Roadmap
+
+Available now (v1.0.0):
+
+- `rca-agent init` setup wizard with hardware-matched local models or a cloud provider
+- `rca-agent fix <issue-url>`: issue to verified pull request
+- Diff preview and approval before any change, rollback if verification keeps failing
+- Offline license, `--offline` and `--audit-net`
+
+In testing (from v1.1.0, experimental):
+
+- `rca-agent new`: build a small project from a description in a new folder.
+  Files are created with `create_file`, which never overwrites a file, stays
+  inside the project folder and asks for your approval.
+
+Still to do:
+
+- Test the Windows installer on real hardware.
+
+Plans can change. Please report problems and requests through the contact below.
+
 ## Supported platforms
 
 - Windows 10/11 (x64)

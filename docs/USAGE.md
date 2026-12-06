@@ -80,8 +80,11 @@ Only add commands to `allow` that you trust.
 - "no license installed": run `rca-agent license activate <token>`.
 - "api error 404 ... model ... no longer available": the provider retired that
   model. Edit `model` in ~/.config/rca-agent/config.toml (or re-run init).
-- "api error 429": you hit the provider's rate limit. Wait a minute or use a
-  paid key.
+- "api error 429": you hit the provider's rate limit. Per-minute limits clear
+  after a short wait. If the message mentions a daily free-tier quota, it
+  resets only after the time it states (often many hours): wait, switch to
+  another model or provider, or use a paid key. One task can send many
+  requests, so small free quotas run out quickly.
 - The agent prints broken tool tags and stops: the model is too small. Use a
   larger model.
 - "github api error 422" on pull request: update to the latest release.

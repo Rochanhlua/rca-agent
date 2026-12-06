@@ -17,6 +17,15 @@ It ships as one native binary with no telemetry.
 If verification fails, the agent reads the error and tries again (up to 5
 attempts), then rolls the files back to a snapshot if it cannot fix them.
 
+## Starting a new project (from v1.1.0, experimental)
+
+    rca-agent new hello "a Python script in hello.py that prints the first 10 Fibonacci numbers" --verify "python3 hello.py"
+
+The agent creates the folder, runs `git init`, and works on a `feat/initial`
+branch. It writes every file with `create_file`, which never overwrites an
+existing file, stays inside the project folder, and shows you each new file as a
+diff to approve first. Verification runs the commands you pass with `--verify`.
+
 ## Why it is useful
 
 - **Small fixes without context switching.** Typos, small bugs and routine
@@ -85,3 +94,4 @@ English internally.
 - Free cloud tiers may let the provider use your prompts. Do not send private
   code to a free tier unless you accept that.
 - The Windows installer has not been tested on real hardware yet.
+- `rca-agent new` is experimental. Small projects work best, and results depend heavily on the model.

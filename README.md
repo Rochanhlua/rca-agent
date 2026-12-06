@@ -30,6 +30,7 @@ See [what it can do](docs/FEATURES.md) and the [usage guide](docs/USAGE.md).
     rca-agent license id
     rca-agent license activate <token>
     rca-agent fix <github-issue-url>
+    rca-agent new <folder-name> "<what to build>"    # from v1.1.0, experimental
 
 `init` detects your RAM and lets you choose a local model (Ollama, llama.cpp,
 LM Studio) or a cloud provider (OpenAI, Anthropic, Gemini, DeepSeek, Groq,

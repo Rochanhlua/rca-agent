@@ -44,6 +44,16 @@ Run it inside a clone of that repository. The agent creates a branch, shows you
 each diff (press y to apply, n to reject), verifies when it can, then opens a
 pull request. Review the pull request before merging.
 
+## 4a. Start a new project (from v1.1.0, experimental)
+
+    rca-agent new <folder-name> "<what to build>" [--verify "<command>"]
+
+Run it from a normal directory (not inside another git repository). The folder
+is created in the current directory and must not exist, or must be empty. The
+agent proposes each new file as a diff; press y to apply or n to reject.
+`--verify` can be repeated and runs after each change. Without it, nothing is
+verified. `new` needs a license, like `fix`.
+
 ## 5. Project settings (.rca-agent.toml)
 
 Put this file in the root of your project. Every field is optional and unknown

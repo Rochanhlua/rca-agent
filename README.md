@@ -10,7 +10,7 @@ Linux, macOS and Termux:
 
     curl -fsSL https://raw.githubusercontent.com/Rochanhlua/rca-agent/main/install.sh | sh
 
-Windows (PowerShell, no administrator rights needed):
+Windows (PowerShell, no administrator rights needed; not yet tested on real hardware, please report problems):
 
     irm https://raw.githubusercontent.com/Rochanhlua/rca-agent/main/install.ps1 | iex
 

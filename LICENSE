@@ -1,0 +1,47 @@
+RCA Agent End User License Agreement
+
+Copyright (c) 2026 TH Lalrochanhlua. All rights reserved.
+
+This agreement covers the compiled RCA Agent binaries and installers
+distributed from this repository ("the Software"). No source code is provided.
+By installing or using the Software you accept these terms.
+
+1. License
+   You may install and run the Software only with a valid license token issued
+   by the author. Each license is tied to the machine fingerprint(s) and the
+   number of seats stated in the token, and expires on the date in the token.
+
+2. License types
+   - Trial: free, time-limited, for evaluation only.
+   - Individual: one seat, for one person.
+   - Team: the number of seats stated in the token, for one organization.
+   Terms of payment, if any, are agreed with the author separately.
+
+3. What you may not do
+   - Reverse engineer, decompile or disassemble the Software, or try to
+     extract its prompts, keys or internal data.
+   - Modify the Software, or remove or bypass its license check.
+   - Copy, resell, sublicense or redistribute the Software, or share or
+     forge license tokens.
+
+4. Your code and data
+   The Software has no telemetry and contacts no license server. It only
+   connects to the model provider and GitHub endpoints that you configure.
+   Your code and prompts are sent to the provider you choose, under that
+   provider's terms. You are responsible for that choice, for reviewing every
+   change the Software proposes, and for your repositories.
+
+5. No warranty
+   The Software is provided "as is", without warranty of any kind. AI models
+   can make mistakes. To the maximum extent permitted by law, the author is
+   not liable for any loss or damage arising from use of the Software.
+
+6. Termination
+   This license ends automatically if you break these terms or when it
+   expires. You must then stop using and delete the Software.
+
+7. Third-party components
+   The Software includes open-source components under their own licenses.
+
+8. Contact
+   See the Contact section of the README.

@@ -55,18 +55,16 @@ never contacts a license server.
 
 ## Roadmap
 
-Available now (v1.0.0):
+Available now (v1.1.0):
 
 - `rca-agent init` setup wizard with hardware-matched local models or a cloud provider
 - `rca-agent fix <issue-url>`: issue to verified pull request
 - Diff preview and approval before any change, rollback if verification keeps failing
 - Offline license, `--offline` and `--audit-net`
-
-In testing (from v1.1.0, experimental):
-
-- `rca-agent new`: build a small project from a description in a new folder.
-  Files are created with `create_file`, which never overwrites a file, stays
-  inside the project folder and asks for your approval.
+- `rca-agent new` (experimental): build a small project from a description in a
+  new folder. Files are created with `create_file`, which never overwrites a
+  file, stays inside the project folder and asks for your approval. Results
+  depend heavily on the model.
 
 Still to do:
 

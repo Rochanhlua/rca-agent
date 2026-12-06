@@ -59,6 +59,10 @@ never contacts a license server.
 - Linux (static musl, x64)
 - Android (Termux, aarch64)
 
+## License terms
+
+Use of the software is governed by the [LICENSE](LICENSE).
+
 ## Contact
 
 WhatsApp: +91 8729821440

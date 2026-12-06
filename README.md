@@ -22,7 +22,7 @@ You can also download a binary and `SHA256SUMS.txt` from the Releases page.
 `rca-agent-offline-bundle.zip` contains every platform for offline or LAN
 distribution.
 
-See [what it can do](docs/FEATURES.md).
+See [what it can do](docs/FEATURES.md) and the [usage guide](docs/USAGE.md).
 
 ## Quick start
 
@@ -39,7 +39,7 @@ in the environment variable you name during setup. The key is never stored.
 ## License
 
 A license is required. Run `rca-agent license id` to print this machine's
-fingerprint, send it with your order, then install the token you receive with
+fingerprint, send it to the contact below, then install the token you receive with
 `rca-agent license activate <token>`. Licenses are verified offline; the agent
 never contacts a license server.
 
@@ -58,3 +58,7 @@ never contacts a license server.
 - macOS (Apple Silicon and Intel)
 - Linux (static musl, x64)
 - Android (Termux, aarch64)
+
+## Contact
+
+WhatsApp: +91 8729821440

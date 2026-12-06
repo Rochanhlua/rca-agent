@@ -6,11 +6,53 @@ Autonomous root-cause-analysis and coding agent. Single native binary, zero tele
 
 ## Install
 
-Installers and release binaries are coming soon.
+Linux, macOS and Termux:
+
+    curl -fsSL https://raw.githubusercontent.com/Rochanhlua/rca-agent/main/install.sh | sh
+
+Windows (PowerShell, no administrator rights needed):
+
+    irm https://raw.githubusercontent.com/Rochanhlua/rca-agent/main/install.ps1 | iex
+
+The installers pick the latest release, verify its SHA256 checksum and install
+into a user directory (`~/.local/bin`, `$PREFIX/bin` on Termux, or
+`%LOCALAPPDATA%\Programs\rca-agent`). Add that directory to your PATH if asked.
+
+You can also download a binary and `SHA256SUMS.txt` from the Releases page.
+`rca-agent-offline-bundle.zip` contains every platform for offline or LAN
+distribution.
+
+## Quick start
+
+    rca-agent init
+    rca-agent license id
+    rca-agent license activate <token>
+    rca-agent fix <github-issue-url>
+
+`init` detects your RAM and lets you choose a local model (Ollama, llama.cpp,
+LM Studio) or a cloud provider (OpenAI, Anthropic, Gemini, DeepSeek, Groq,
+OpenRouter, Mistral, Together, Fireworks). For cloud providers, put the API key
+in the environment variable you name during setup. The key is never stored.
+
+## License
+
+A license is required. Run `rca-agent license id` to print this machine's
+fingerprint, send it with your order, then install the token you receive with
+`rca-agent license activate <token>`. Licenses are verified offline; the agent
+never contacts a license server.
+
+## Privacy and safety
+
+- No telemetry.
+- `--offline` blocks all non-loopback network access.
+- `--audit-net` logs every outbound URL to stderr.
+- Commands are shown for approval unless you pass `--yolo`.
+- The agent never edits `main` or `master` directly; `fix` works on a new
+  branch and opens a pull request.
 
 ## Supported platforms
 
 - Windows 10/11 (x64)
 - macOS (Apple Silicon and Intel)
-- Linux (static musl)
-- Android (Termux)
+- Linux (static musl, x64)
+- Android (Termux, aarch64)

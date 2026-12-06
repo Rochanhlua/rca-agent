@@ -54,6 +54,20 @@ agent proposes each new file as a diff; press y to apply or n to reject.
 `--verify` can be repeated and runs after each change. Without it, nothing is
 verified. `new` needs a license, like `fix`.
 
+## 4b. Continue an interrupted new project (from v1.2.0, experimental)
+
+    rca-agent resume [folder]
+
+If `rca-agent new` stops before it finishes (provider rate limit, network
+error, turn limit or Ctrl-C), the files already written stay in the project
+folder and the task is saved inside `.git`, so it is never committed. Run
+`resume` inside the project folder, or pass the folder name. The agent looks at
+the files that already exist, creates only what is missing and commits the
+result. `resume` needs a license, like `new`.
+
+Only projects started with v1.2.0 or later can be resumed. A local model has
+no daily request quota, so it is a good choice for long builds.
+
 ## 5. Project settings (.rca-agent.toml)
 
 Put this file in the root of your project. Every field is optional and unknown

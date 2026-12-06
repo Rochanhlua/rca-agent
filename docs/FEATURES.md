@@ -56,8 +56,12 @@ The agent picks a verify command from files in your project:
 | pyproject.toml, requirements.txt | Python | py_compile, pytest |
 | pubspec.yaml | Dart / Flutter | flutter analyze, flutter test |
 | go.mod | Go | go build, go test |
+| rca.json, main.rca, any .rca file | RCA | rcac check, rcac test |
 
-If nothing is detected, the agent skips verification and says so. You can set
+The agent can edit files in any language. Automatic verification covers the
+stacks above; for any other language (Java, C++, Ruby and so on) it skips
+verification and says so, and you can set your own commands, for example
+`commands = ["mvn test"]` under `[verify]` in `.rca-agent.toml`. You can set
 your own commands in `.rca-agent.toml` at the project root.
 
 ## Safety

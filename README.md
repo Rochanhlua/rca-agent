@@ -22,6 +22,8 @@ You can also download a binary and `SHA256SUMS.txt` from the Releases page.
 `rca-agent-offline-bundle.zip` contains every platform for offline or LAN
 distribution.
 
+See [what it can do](docs/FEATURES.md).
+
 ## Quick start
 
     rca-agent init

@@ -1,0 +1,84 @@
+# Using RCA Agent
+
+## 1. Install and set up
+
+Install with the one-line command in the README, then run:
+
+    rca-agent init
+
+Choose a local model or a cloud provider and give the name of the environment
+variable that holds your API key (for example GEMINI_API_KEY). The key itself is
+never stored.
+
+Set the key in your shell before each session:
+
+    read -rs GEMINI_API_KEY; export GEMINI_API_KEY; echo
+
+To keep it between sessions you can add an export line to ~/.bashrc, but then
+the key sits in a plain text file.
+
+## 2. License
+
+    rca-agent license id          # prints this machine's fingerprint
+    rca-agent license activate <token>
+    rca-agent license status
+
+To get a license, send the fingerprint to: WhatsApp: +91 8729821440
+
+Licenses are verified offline and are tied to the machine fingerprint.
+
+## 3. GitHub access
+
+`fix` needs a GitHub token. Either run `gh auth login` (the agent picks the
+token up automatically) or run:
+
+    rca-agent auth github
+
+and follow the prompt. Never paste a token into a command line or a chat.
+
+## 4. Fix an issue
+
+    rca-agent fix https://github.com/OWNER/REPO/issues/123
+
+Run it inside a clone of that repository. The agent creates a branch, shows you
+each diff (press y to apply, n to reject), verifies when it can, then opens a
+pull request. Review the pull request before merging.
+
+## 5. Project settings (.rca-agent.toml)
+
+Put this file in the root of your project. Every field is optional and unknown
+fields are rejected.
+
+    provider = "ollama"
+    model = "qwen2.5-coder:7b"
+    base_url = "http://192.168.1.5:11434/v1"
+    allow = ["make deploy"]        # shell commands pre-approved for this project
+
+    [verify]
+    commands = ["make lint", "make test"]   # replaces auto-detected checks
+
+Only add commands to `allow` that you trust.
+
+## 6. Flags
+
+- --offline: block all non-loopback network access
+- --audit-net: print every outbound URL to stderr
+- --yolo: run shell commands without asking (use with care)
+
+## 7. Troubleshooting
+
+- "no license installed": run `rca-agent license activate <token>`.
+- "api error 404 ... model ... no longer available": the provider retired that
+  model. Edit `model` in ~/.config/rca-agent/config.toml (or re-run init).
+- "api error 429": you hit the provider's rate limit. Wait a minute or use a
+  paid key.
+- The agent prints broken tool tags and stops: the model is too small. Use a
+  larger model.
+- "github api error 422" on pull request: update to the latest release.
+- "GEMINI_API_KEY not set" (or similar): export the variable in this shell.
+- No verify command detected: the project has no recognised build file. Add a
+  [verify] section to .rca-agent.toml.
+
+## 8. Support
+
+WhatsApp: +91 8729821440

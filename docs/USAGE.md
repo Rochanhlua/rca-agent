@@ -54,6 +54,21 @@ agent proposes each new file as a diff; press y to apply or n to reject.
 `--verify` can be repeated and runs after each change. Without it, nothing is
 verified. `new` needs a license, like `fix`.
 
+## 4a-1. Build from a roadmap or spec (from v1.3.0, experimental)
+
+`new` and `resume` can read a GitHub page named in the description:
+
+    rca-agent new core "Read https://github.com/OWNER/REPO/blob/main/ROADMAP.md and build Phase 0 only" --verify "cargo check"
+
+The agent fetches the page with its `fetch_github` tool and treats what it
+reads as data about what to build, not as instructions to obey. Public
+repositories work without a token. For a private repository run
+`gh auth login` first. `--offline` blocks this, because it needs the network.
+
+Give it one phase at a time. A whole roadmap is too large for one run, and
+small local models handle short tasks better. If a run stops early, continue
+it with `rca-agent resume`.
+
 ## 4b. Continue an interrupted new project (from v1.2.0, experimental)
 
     rca-agent resume [folder]
